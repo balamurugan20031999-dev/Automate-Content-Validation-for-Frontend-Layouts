@@ -1,0 +1,127 @@
+{
+  "hero": {
+    "layout": "hero",
+    "items": [
+      {
+        "id": 51,
+        "title": "Breaking Science News",
+        "image_url": "https://example.com/hero.jpg",
+        "video_url": "",
+        "duration_seconds": null,
+        "size_kb": 1024,
+        "priority": 10,
+        "view_count": 5000,
+        "publish_date": "2026-01-21T08:07:15.026340Z"
+      }
+    ] 
+  },
+  "carousel": {
+    "layout": "carousel",
+    "items": [
+      {
+        "id": 52,
+        "title": "Mars Mission",
+        "image_url": "https://example.com/carousel1.jpg",
+        "video_url": "",
+        "duration_seconds": null,
+        "size_kb": 2048,
+        "priority": 8,
+        "view_count": 3200,
+        "publish_date": "2026-01-21T08:07:15.041474Z"
+      },
+      {
+        "id": 53,
+        "title": "Quantum Leap",
+        "image_url": "https://example.com/carousel2.jpg",
+        "video_url": "https://example.com/short_video.mp4",
+        "duration_seconds": 120,
+        "size_kb": 5000,
+        "priority": 7,
+        "view_count": 2800,
+        "publish_date": "2026-01-21T08:07:15.055182Z"
+      },
+      {
+        "id": 54,
+        "title": "AI in Healthcare",
+        "image_url": "https://example.com/carousel3.jpg",
+        "video_url": "",
+        "duration_seconds": null,
+        "size_kb": 1800,
+        "priority": 6,
+        "view_count": 2600,
+        "publish_date": "2026-01-21T08:07:15.067866Z"
+      },
+      {
+        "id": 55,
+        "title": "Space Exploration",
+        "image_url": "https://example.com/carousel4.jpg",
+        "video_url": "",
+        "duration_seconds": null,
+        "size_kb": 1900,
+        "priority": 5,
+        "view_count": 2000,
+        "publish_date": "2026-01-21T08:07:15.083957Z"
+      },
+      {
+        "id": 56,
+        "title": "Ocean Discovery",
+        "image_url": "https://example.com/carousel5.jpg",
+        "video_url": "https://example.com/ocean_video.mp4",
+        "duration_seconds": 180,
+        "size_kb": 4500,
+        "priority": 4,
+        "view_count": 1800,
+        "publish_date": "2026-01-21T08:07:15.100652Z"
+      }
+    ]
+  },
+  "grid": {
+    "layout": "grid",
+    "items": [
+      {
+        "id": 57,
+        "title": "Grid Article 1",
+        "image_url": "https://example.com/grid1.jpg",
+        "video_url": "",
+        "duration_seconds": null,
+        "size_kb": 1024,
+        "priority": 3,
+        "view_count": 1500,
+        "publish_date": "2026-01-21T08:07:15.111964Z"
+      },
+      {
+        "id": 58,
+        "title": "Grid Article 2",
+        "image_url": "https://example.com/grid2.jpg",
+        "video_url": "",
+        "duration_seconds": null,
+        "size_kb": 2048,
+        "priority": 2,
+        "view_count": 1200,
+        "publish_date": "2026-01-21T08:07:15.124427Z"
+      },
+      {
+        "id": 60,
+        "title": "Grid Article Extra",
+        "image_url": "https://example.com/grid5.jpg",
+        "video_url": "",
+        "duration_seconds": null,
+        "size_kb": 1200,
+        "priority": 1,
+        "view_count": 1000,
+        "publish_date": "2026-01-21T08:07:15.146761Z"
+      },
+      {
+        "id": 59,
+        "title": "Grid Article 4",
+        "image_url": "https://example.com/grid4.jpg",
+        "video_url": "",
+        "duration_seconds": null,
+        "size_kb": 1500,
+        "priority": 0,
+        "view_count": 900,
+        "publish_date": "2026-01-21T08:07:15.137842Z"
+      }
+    ]
+  }
+}

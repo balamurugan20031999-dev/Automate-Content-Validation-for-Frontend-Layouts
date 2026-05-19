@@ -1,0 +1,119 @@
+Layout Rules Validation
+
+HERO Layout
+
+Rules:
+1)Must have title
+2)Must have image OR video
+3)Only one item
+
+Validation:
+Title present
+Image present
+Only one item 
+Highest priority chosen (priority = 10)
+
+Invalid Hero Candidates Correctly Excluded:
+Missing title
+Missing image/video
+
+
+CAROUSEL Layout
+
+Rules:
+1)Minimum 3 items
+2)Each item must have title + thumbnail (image)
+3)Can include video but image must exist
+
+Output:
+5 valid carousel items
+All items have:
+Title
+Image URL
+Videos included only as optional enhancement
+
+Excluded Correctly:
+"Carousel No Image" → no image
+Items with empty title
+
+Ordering:
+Sorted by priority (descending)
+View count used as secondary implicit value
+
+
+GRID Layout
+
+Rules:
+1)All items must have thumbnails
+2)Must fit grid count (you used 4 — reasonable & consistent)
+3)Title presence implied for UI consistency
+
+Output:
+4 grid items
+All have:
+Image URL
+Title
+
+Correctly excludes:
+Video-only grid item
+Missing image
+Missing title
+
+Ordering:
+Priority descending (3 → 0)
+Stable and predictable for frontend rendering
+
+
+#############################################################################
+Videos included only as optional enhancement
+
+HERO Layout
+
+Rule
+
+Must have title
+
+Must have image OR video
+
+Interpretation
+
+✔ Image only → OK
+✔ Video only → OK
+✔ Image + video → OK
+✘ No image and no video → INVALID
+
+
+Here, video is not optional, because hero can be video-based.
+
+CAROUSEL Layout
+
+Rule
+
+Must have title
+
+Must have thumbnail (image)
+
+Interpretation
+
+✔ Image only → OK
+✔ Image + video → OK
+✘ Video only → INVALID
+✘ No media → INVALID
+
+
+👉 Video is optional, but image is mandatory.
+
+🟦 GRID Layout
+
+Rule
+
+Must have thumbnail (image)
+
+Interpretation
+
+✔ Image only → OK
+✘ Video only → INVALID
+✘ No media → INVALID
+
+
+👉 Grid layouts cannot rely on video at all.

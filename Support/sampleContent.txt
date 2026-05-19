@@ -1,0 +1,46 @@
+from content.models import Content
+from django.utils import timezone
+
+# Combined valid + mismatch content
+sample_data = [
+    {"title":"Breaking Science News","image_url":"https://example.com/hero.jpg","video_url":"","priority":10,"view_count":5000,"duration_seconds":None,"size_kb":1024},
+    {"title":"Mars Mission","image_url":"https://example.com/carousel1.jpg","video_url":"","priority":8,"view_count":3200,"duration_seconds":None,"size_kb":2048},
+    {"title":"Quantum Leap","image_url":"https://example.com/carousel2.jpg","video_url":"https://example.com/short_video.mp4","priority":7,"view_count":2800,"duration_seconds":120,"size_kb":5000}, 
+    {"title":"AI in Healthcare","image_url":"https://example.com/carousel3.jpg","video_url":"","priority":6,"view_count":2600,"duration_seconds":None,"size_kb":1800},
+    {"title":"Space Exploration","image_url":"https://example.com/carousel4.jpg","video_url":"","priority":5,"view_count":2000,"duration_seconds":None,"size_kb":1900},
+    {"title":"Ocean Discovery","image_url":"https://example.com/carousel5.jpg","video_url":"https://example.com/ocean_video.mp4","priority":4,"view_count":1800,"duration_seconds":180,"size_kb":4500},
+    {"title":"Grid Article 1","image_url":"https://example.com/grid1.jpg","video_url":"","priority":3,"view_count":1500,"duration_seconds":None,"size_kb":1024},
+    {"title":"Grid Article 2","image_url":"https://example.com/grid2.jpg","video_url":"","priority":2,"view_count":1200,"duration_seconds":None,"size_kb":2048},
+    {"title":"Grid Article 4","image_url":"https://example.com/grid4.jpg","video_url":"","priority":0,"view_count":900,"duration_seconds":None,"size_kb":1500},
+    {"title":"Grid Article Extra","image_url":"https://example.com/grid5.jpg","video_url":"","priority":1,"view_count":1000,"duration_seconds":None,"size_kb":1200},
+   
+    {"title": "", "image_url": "https://example.com/hero_missing_title.jpg", "video_url": "", "priority": 9, "view_count":1000,"duration_seconds":None,"size_kb":1200},
+    {"title": "No Image Hero", "image_url": "", "video_url": "", "priority": 8, "view_count":900,"duration_seconds":None,"size_kb":0},
+    {"title": "Carousel No Image", "image_url": "", "video_url": "", "priority": 7, "view_count":800,"duration_seconds":None,"size_kb":0},
+    {"title": "", "image_url": "https://example.com/missing_title.jpg", "video_url": "", "priority": 6, "view_count":700,"duration_seconds":None,"size_kb":1300},
+    {"title": "", "image_url": "", "video_url": "", "priority": 5, "view_count":600,"duration_seconds":None,"size_kb":0},
+    {"title": "Grid No Image", "image_url": "", "video_url": "", "priority": 4, "view_count":500,"duration_seconds":None,"size_kb":0},
+    {"title": "", "image_url": "https://example.com/grid_missing_title.jpg", "video_url": "", "priority": 3, "view_count":400,"duration_seconds":None,"size_kb":1100},
+    {"title": "Grid Video Only", "image_url": "", "video_url": "https://example.com/video.mp4", "priority": 2, "view_count":300,"duration_seconds":300,"size_kb":6000}
+]
+
+# Insert into DB
+for data in sample_data:
+    Content.objects.create(
+        title=data.get("title"),
+        image_url=data.get("image_url"),
+        video_url=data.get("video_url"),
+        duration_seconds=data.get("duration_seconds"),
+        size_kb=data.get("size_kb"),
+        priority=data.get("priority", 0),
+        view_count=data.get("view_count", 0),
+        publish_date=timezone.now()
+    )
+
+print("✅ All valid + mismatch content inserted into DB")
+
+
+for item in Content.objects.all():
+
+print(f"{item.id} | {item.title or 'MISSING'} | {item.image_url or 'NO_IMAGE'} | {item.video_url or 'NO_VIDEO'} | {item.duration_seconds or 'N/A'} | {item.size_kb or 'N/A'} | {item.priority} | {item.view_count} | {item.publish_date}")
+
